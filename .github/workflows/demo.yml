@@ -1,0 +1,26 @@
+name: ABK workspace demo
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        type: string
+        required: true
+        default: demo
+      debug:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Save submitted inputs
+        env:
+          INPUTS_JSON: ${{ toJSON(inputs) }}
+        run: |
+          printf '%s\n' "$INPUTS_JSON" > inputs.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workspace-receipt
+          path: inputs.json

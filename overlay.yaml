@@ -1,0 +1,21 @@
+version: 4
+workflow: demo.yml
+steps:
+  - id: options
+    title: "@options"
+    components:
+      - {type: text_input, id: profile, title: "@profile", default: demo, required: true}
+      - {type: switch, id: debug, title: "@debug", default: false}
+  - id: check
+    type: review
+    title: "@review"
+dispatch:
+  inherit: false
+  inputs:
+    profile: $options.profile
+    debug: $options.debug
+i18n:
+  options: {zh: 构建设置, en: Settings}
+  profile: {zh: 配置名称, en: Profile}
+  debug: {zh: 调试模式, en: Debug mode}
+  review: {zh: 确认参数, en: Review}
