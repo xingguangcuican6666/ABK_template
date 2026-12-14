@@ -6,4 +6,12 @@
 
 接入自己的构建时，替换 demo.yml 的任务。控件、dispatch.inputs 和 workflow_dispatch.inputs 必须一起维护。完整内核构建请直接 Fork ABK，模板不包含它的编译脚本。
 
-[ABK](https://github.com/xingguangcuican6666/ABK) · [开发指南](https://github.com/xingguangcuican6666/ABK/blob/codex/abk-ui-build-flow/docs/templates.md)
+## English · Build workspace
+
+Select **Use this template → Create a new repository**. Keep main as the default branch, enable Actions and add the new repository and main in the ABK workspace picker.
+
+Set Profile to phone, turn on Debug mode and submit. Open the ABK workspace demo run in Actions and download workspace-receipt. The inputs.json file records profile and debug. It is a JSON receipt, not a flashable image. Never submit secrets through this form.
+
+Replace the demo job with your own build. Keep component IDs, dispatch.inputs and workflow_dispatch.inputs in sync. Fork ABK for a complete kernel pipeline.
+
+[ABK](https://github.com/xingguangcuican6666/ABK) · [开发指南](https://github.com/xingguangcuican6666/ABK/blob/dev/docs/templates.md)
